@@ -1,0 +1,160 @@
+{
+  "updated_at_utc": "2026-12-03T22:35:23Z",
+  "updated_at_msk": "2026-12-04 01:35:23 MSK",
+  "check_mode": "safe",
+  "epg": {
+    "primary": "https://iptvx.one/epg/epg.xml.gz",
+    "fallback": "http://epg.it999.ru/epg2.xml.gz"
+  },
+  "sources": [
+    {
+      "id": "iptvru_ver48",
+      "name": "iptvru/iptv (ru ver48.0)",
+      "type": "remote",
+      "url": "https://raw.githubusercontent.com/iptvru/iptv/main/ru(ver48.0).m3u",
+      "priority": 1,
+      "status": "ok",
+      "downloaded_streams": 917,
+      "error": null
+    },
+    {
+      "id": "smolnp_iptvru",
+      "name": "smolnp IPTVru (iptvx.one)",
+      "type": "remote",
+      "url": "https://raw.githubusercontent.com/smolnp/IPTVru/refs/heads/gh-pages/IPTVru.m3u",
+      "priority": 1,
+      "status": "error",
+      "downloaded_streams": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "id": "iptv_org_ru",
+      "name": "iptv-org Russia",
+      "type": "remote",
+      "url": "https://iptv-org.github.io/iptv/countries/ru.m3u",
+      "priority": 2,
+      "status": "ok",
+      "downloaded_streams": 515,
+      "error": null
+    },
+    {
+      "id": "iptv_shared",
+      "name": "IPTV_SHARED (фильтрованный)",
+      "type": "remote",
+      "url": "https://raw.githubusercontent.com/IPTVSHARED/iptv/refs/heads/main/IPTV_SHARED.m3u",
+      "priority": 3,
+      "status": "error",
+      "downloaded_streams": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "id": "local_overrides",
+      "name": "Локальные ручные каналы",
+      "type": "local",
+      "url": "config/custom_channels.m3u",
+      "priority": 0,
+      "status": "ok",
+      "downloaded_streams": 0,
+      "error": null
+    }
+  ],
+  "pipeline_summary": {
+    "total_downloaded": 1432,
+    "duplicates_removed": 21,
+    "filtered_out_total": 351,
+    "filtered_breakdown": {
+      "blocked_group": 2,
+      "mismatched_stream": 5,
+      "invalid_url": 14,
+      "blocked_name": 3,
+      "expired_signed_url": 29,
+      "dns_nxdomain": 298
+    },
+    "max_mirrors_per_channel": 3
+  },
+  "playlists": {
+    "main": {
+      "filename": "merged_final_perfect.m3u",
+      "total_streams": 1058,
+      "unique_channels": 854
+    },
+    "jellyfin": {
+      "filename": "merged_jellyfin.m3u",
+      "total_channels": 832
+    }
+  },
+  "groups": [
+    {
+      "name": "Федеральные каналы",
+      "main_streams": 64,
+      "main_channels": 44,
+      "jellyfin_channels": 44
+    },
+    {
+      "name": "Новости и информация",
+      "main_streams": 32,
+      "main_channels": 26,
+      "jellyfin_channels": 24
+    },
+    {
+      "name": "Кино и сериалы",
+      "main_streams": 287,
+      "main_channels": 228,
+      "jellyfin_channels": 228
+    },
+    {
+      "name": "Познавательные и наука",
+      "main_streams": 134,
+      "main_channels": 92,
+      "jellyfin_channels": 92
+    },
+    {
+      "name": "Детские и мультфильмы",
+      "main_streams": 63,
+      "main_channels": 46,
+      "jellyfin_channels": 45
+    },
+    {
+      "name": "Спортивные",
+      "main_streams": 68,
+      "main_channels": 52,
+      "jellyfin_channels": 52
+    },
+    {
+      "name": "Музыкальные",
+      "main_streams": 130,
+      "main_channels": 114,
+      "jellyfin_channels": 106
+    },
+    {
+      "name": "Развлекательные и хобби",
+      "main_streams": 88,
+      "main_channels": 68,
+      "jellyfin_channels": 68
+    },
+    {
+      "name": "Региональные каналы",
+      "main_streams": 109,
+      "main_channels": 105,
+      "jellyfin_channels": 96
+    },
+    {
+      "name": "Религиозные",
+      "main_streams": 9,
+      "main_channels": 8,
+      "jellyfin_channels": 7
+    },
+    {
+      "name": "Телемагазины",
+      "main_streams": 7,
+      "main_channels": 7,
+      "jellyfin_channels": 7
+    },
+    {
+      "name": "Радио и веб-камеры",
+      "main_streams": 67,
+      "main_channels": 64,
+      "jellyfin_channels": 63
+    }
+  ]
+}

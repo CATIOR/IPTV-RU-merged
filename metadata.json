@@ -1,0 +1,5 @@
+{
+  "name": "CATIOR/IPTV-RU-merged Status",
+  "description": "Автоматизированный пайплайн сборки русскоязычных IPTV-плейлистов для плееров и Jellyfin Live TV.",
+  "requestFramePermissions": []
+}

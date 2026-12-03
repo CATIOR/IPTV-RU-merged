@@ -1,0 +1,7 @@
+#EXTM3U
+# Ручные каналы и переопределения (local_overrides, приоритет 0).
+# Добавляйте сюда свои потоки в стандартном формате M3U — они попадут в оба плейлиста с высшим приоритетом.
+#
+# Пример:
+# #EXTINF:-1 tvg-id="pervy" tvg-name="Первый канал" tvg-logo="https://iptvx.one/picons/pervy.png" group-title="Федеральные каналы",Первый канал HD (1080p)
+# https://example.org/hls/channel/index.m3u8

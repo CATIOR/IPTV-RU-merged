@@ -1,0 +1,110 @@
+# Правила фильтрации мусора, 18+ контента и перепутанных потоков
+
+# Явно перепутанные потоки (совпадение по channel_pattern И url_substring, без учёта регистра)
+mismatched_streams:
+  - channel_pattern: "мир сериала"
+    url_substring: "ctc_kids"
+    reason: "Поток СТС Kids ошибочно привязан к Мир Сериала"
+
+  - channel_pattern: "bridge tv"
+    url_substring: "rt_doc"
+    reason: "Поток RT Doc ошибочно привязан к Bridge TV"
+
+  - channel_pattern: "хорошее кино"
+    url_substring: "rus-radio"
+    reason: "Поток Русского радио ошибочно привязан к Хорошее кино"
+
+  - channel_pattern: "лапки live"
+    url_substring: "unikum"
+    reason: "Поток Уникум ошибочно привязан к Лапки Live"
+
+  - channel_pattern: "тонус"
+    url_substring: "mir24"
+    reason: "Поток МИР 24 ошибочно привязан к Тонус"
+
+  - channel_pattern: "карусель"
+    url_substring: "paramount_comedy"
+    reason: "Поток Paramount Comedy ошибочно привязан к Карусель"
+
+  - channel_pattern: "первый канал"
+    url_substring: "poehali"
+    reason: "Поток Поехали! ошибочно привязан к Первый канал International"
+
+# Заблокированные подстроки в названии канала (рекламные/служебные заглушки)
+blocked_name_substrings:
+  - "t.me/"
+  - "поддержка"
+  - "обновление:"
+  - "обновление :"
+  - "обновлено:"
+  - "telegram"
+  - "телеграм"
+  - "(closed)"
+  - "18+"
+  - "донат"
+  - "реклама"
+  - "инфоканал"
+  - "плейлист"
+  - "уважаемые"
+  - "внимание!"
+  - "xxx"
+  - "porno"
+  - "порно"
+  - "эрот"
+  - "brazzers"
+  - "hustler"
+  - "redlight"
+  - "playboy"
+  - "dorcel"
+  - "vivid"
+  - "babes"
+  - "nuart"
+  - "barely legal"
+  - "pink o"
+  - "blue hustler"
+  - "exotica"
+  - "о-ля-ля"
+  - "русская ночь"
+  - "шалун"
+  - "искушение"
+
+# Заблокированные подстроки в URL (видеофайлы-заглушки и мусор)
+blocked_url_substrings:
+  - ".mp4"
+  - ".mkv"
+  - ".avi"
+  - "t.me/"
+  - "example.com"
+  - "localhost"
+  - "127.0.0.1"
+
+# Заблокированные точные tvg-id (рекламные/пустые заглушки)
+blocked_tvg_ids:
+  - "no_epg"
+
+# Заблокированные категории (взрослые / 18+ / служебные)
+blocked_groups:
+  - "18+"
+  - "взрослые"
+  - "для взрослых"
+  - "adult"
+  - "xxx"
+  - "erotic"
+  - "эротика"
+  - "порно"
+  - "обновление"
+  - "информация о плейлисте"
+  - "🔴информация🔴"
+
+# Разрешённые префиксы кинозалов для строгих доноров (iptv_shared)
+strict_source_allowed_cinema_prefixes:
+  - "retrovision"
+  - "pro100"
+  - "bcu"
+  - "kinozal"
+  - "кинозал"
+
+# Ошибочные иконки, которые запрещено использовать при бутстрапе/нормализации
+blocked_logo_substrings:
+  - "hustler-tv.png"
+  - "/picons/18.png"

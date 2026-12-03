@@ -1,0 +1,65 @@
+# Конфигурация источников и параметров сборки IPTV-RU-merged
+# Можно добавлять или отключать источники одной строкой (enabled: true/false).
+
+epg:
+  primary: "https://iptvx.one/epg/epg.xml.gz"
+  fallback: "http://epg.it999.ru/epg2.xml.gz"
+  # Битый URL https://iptv-org.github.io/epg/guides/ru/epg.xml.gz исключён намеренно.
+
+pipeline:
+  min_channels: 300
+  max_mirrors_per_channel: 3
+  request_timeout_sec: 20
+  request_retries: 3
+  outputs:
+    main_playlist: "merged_final_perfect.m3u"
+    jellyfin_playlist: "merged_jellyfin.m3u"
+    stats_files:
+      - "docs/stats.json"
+      - "public/stats.json"
+
+sources:
+  - id: "iptvru_ver48"
+    name: "iptvru/iptv (ru ver48.0)"
+    type: "remote"
+    url: "https://raw.githubusercontent.com/iptvru/iptv/main/ru(ver48.0).m3u"
+    priority: 1
+    tag: "iptvru"
+    enabled: true
+    strict_filter: false
+
+  - id: "smolnp_iptvru"
+    name: "smolnp IPTVru (iptvx.one)"
+    type: "remote"
+    url: "https://raw.githubusercontent.com/smolnp/IPTVru/refs/heads/gh-pages/IPTVru.m3u"
+    priority: 1
+    tag: "smolnp"
+    enabled: true
+    strict_filter: false
+
+  - id: "iptv_org_ru"
+    name: "iptv-org Russia"
+    type: "remote"
+    url: "https://iptv-org.github.io/iptv/countries/ru.m3u"
+    priority: 2
+    tag: "iptv-org"
+    enabled: true
+    strict_filter: false
+
+  - id: "iptv_shared"
+    name: "IPTV_SHARED (фильтрованный)"
+    type: "remote"
+    url: "https://raw.githubusercontent.com/IPTVSHARED/iptv/refs/heads/main/IPTV_SHARED.m3u"
+    priority: 3
+    tag: "iptv-shared"
+    enabled: true
+    strict_filter: true
+
+  - id: "local_overrides"
+    name: "Локальные ручные каналы"
+    type: "local"
+    path: "config/custom_channels.m3u"
+    priority: 0
+    tag: "local"
+    enabled: true
+    strict_filter: false
