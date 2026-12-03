@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-03T22:35:23Z",
-  "updated_at_msk": "2026-12-04 01:35:23 MSK",
+  "updated_at_utc": "2026-12-03T22:43:53Z",
+  "updated_at_msk": "2026-12-04 01:43:53 MSK",
   "check_mode": "safe",
   "epg": {
     "primary": "https://iptvx.one/epg/epg.xml.gz",
@@ -61,26 +61,26 @@
   "pipeline_summary": {
     "total_downloaded": 1432,
     "duplicates_removed": 21,
-    "filtered_out_total": 351,
+    "filtered_out_total": 350,
     "filtered_breakdown": {
       "blocked_group": 2,
       "mismatched_stream": 5,
       "invalid_url": 14,
       "blocked_name": 3,
       "expired_signed_url": 29,
-      "dns_nxdomain": 298
+      "dns_nxdomain": 297
     },
     "max_mirrors_per_channel": 3
   },
   "playlists": {
     "main": {
       "filename": "merged_final_perfect.m3u",
-      "total_streams": 1058,
-      "unique_channels": 854
+      "total_streams": 1059,
+      "unique_channels": 855
     },
     "jellyfin": {
       "filename": "merged_jellyfin.m3u",
-      "total_channels": 832
+      "total_channels": 833
     }
   },
   "groups": [
@@ -122,9 +122,9 @@
     },
     {
       "name": "Музыкальные",
-      "main_streams": 130,
-      "main_channels": 114,
-      "jellyfin_channels": 106
+      "main_streams": 131,
+      "main_channels": 115,
+      "jellyfin_channels": 107
     },
     {
       "name": "Развлекательные и хобби",
