@@ -1499,6 +1499,8 @@ https://dai.google.com/linear/hls/event/5bqbG8j7T_6_qMONC1SDsg/master.m3u8
 https://dai.google.com/linear/hls/event/6RPZlzksTCyB1euPqLcBZQ/master.m3u8
 #EXTINF:-1 tvg-id="no_epg_tdm_tv_techno_dance_music" tvg-name="TDM TV - Techno Dance Music" tvg-logo="https://logosave.com/images/large/2/Yamaha-TDM-logo.png" group-title="Музыкальные",TDM TV - Techno Dance Music
 https://hls.goodgame.ru/hls/180509.m3u8
+#EXTINF:-1 tvg-id="no_epg_the_box" tvg-name="The BOX" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/1/16/The_Box_2013.png/200px-The_Box_2013.png" group-title="Музыкальные",The BOX
+https://csm-e-boxplus.tls1.yospace.com/csm/extlive/boxplus01,thebox-alldev.m3u8?yo.up=http://boxtv-origin-elb.cds1.yospace.com/uploads/thebox/
 #EXTINF:-1 tvg-id="tmtv" tvg-name="TMTV" tvg-logo="https://iptvx.one/picons/tmtv.png" group-title="Музыкальные",TMTV
 http://rt-vlg-kzn-htlive.cdn.ngenix.net/hls/CH_R03_OTT_VLG_KZN_TMTV/variant.m3u8?version2
 #EXTINF:-1 tvg-id="no_epg_trace_urban_hd" tvg-name="Trace Urban HD" tvg-logo="https://trace.tv/trace-urban/wp-content/uploads/sites/17/2016/11/logo_urban.png" group-title="Музыкальные",Trace Urban HD
