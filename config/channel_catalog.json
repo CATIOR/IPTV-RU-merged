@@ -1,7 +1,7 @@
 {
-  "version": 1,
-  "description": "Canonical Russian IPTV channel catalog extracted from reference merged_final_perfect.m3u",
-  "total_channels": 543,
+  "version": 2,
+  "description": "Canonical Russian IPTV channel catalog extracted from config/seed_original.m3u",
+  "total_channels": 540,
   "skipped_stub_entries": 0,
   "channels": {
     "10kanal": {
@@ -52,22 +52,11 @@
       "group_title": "Развлекательные и хобби",
       "variant": "",
       "tvg_id_aliases": [
-        "2na2"
-      ],
-      "name_aliases": [
-        "2x2"
-      ]
-    },
-    "2x2.ru@sd": {
-      "tvg_id": "2x2.ru@SD",
-      "tvg_name": "2х2",
-      "tvg_logo": "https://iptvx.one/picons/2na2.png",
-      "group_title": "Развлекательные и хобби",
-      "variant": "",
-      "tvg_id_aliases": [
+        "2na2",
         "2x2.ru@SD"
       ],
       "name_aliases": [
+        "2x2",
         "2х2"
       ]
     },
@@ -340,28 +329,16 @@
     },
     "ani": {
       "tvg_id": "ani",
-      "tvg_name": "Ani",
-      "tvg_logo": "https://iptvx.one/picons/ani.png",
-      "group_title": "Детские и мультфильмы",
-      "variant": "",
-      "tvg_id_aliases": [
-        "ani"
-      ],
-      "name_aliases": [
-        "Ani",
-        "ani"
-      ]
-    },
-    "ani.ru@sd": {
-      "tvg_id": "Ani.ru@SD",
       "tvg_name": "Ани",
       "tvg_logo": "https://iptvx.one/picons/ani.png",
       "group_title": "Детские и мультфильмы",
       "variant": "",
       "tvg_id_aliases": [
-        "Ani.ru@SD"
+        "Ani.ru@SD",
+        "ani"
       ],
       "name_aliases": [
+        "Ani",
         "Ани",
         "ани"
       ]
@@ -1046,28 +1023,16 @@
     },
     "cinema-ru": {
       "tvg_id": "cinema-ru",
-      "tvg_name": "Cinema",
-      "tvg_logo": "https://iptvx.one/picons/cinema-ru.png",
-      "group_title": "Кино и сериалы",
-      "variant": "",
-      "tvg_id_aliases": [
-        "cinema-ru"
-      ],
-      "name_aliases": [
-        "Cinema",
-        "cinema"
-      ]
-    },
-    "cinema.ru@sd": {
-      "tvg_id": "Cinema.ru@SD",
       "tvg_name": "Синема",
       "tvg_logo": "https://iptvx.one/picons/cinema-ru.png",
       "group_title": "Кино и сериалы",
       "variant": "",
       "tvg_id_aliases": [
-        "Cinema.ru@SD"
+        "Cinema.ru@SD",
+        "cinema-ru"
       ],
       "name_aliases": [
+        "Cinema",
         "Синема",
         "синема"
       ]
@@ -2845,7 +2810,7 @@
       "tvg_id": "Mir.ru@Kazakhstan",
       "tvg_name": "МИР (Kazakhstan)",
       "tvg_logo": "https://iptvx.one/picons/mir.png",
-      "group_title": "Федеральные каналы",
+      "group_title": "Региональные каналы",
       "variant": "kazakhstan",
       "tvg_id_aliases": [
         "Mir.ru@Kazakhstan"
@@ -6709,7 +6674,7 @@
       "tvg_id": "TV3.ru@Belarus",
       "tvg_name": "ТВ-3 (Belarus)",
       "tvg_logo": "https://iptvx.one/picons/tv3-ru.png",
-      "group_title": "Федеральные каналы",
+      "group_title": "Региональные каналы",
       "variant": "belarus",
       "tvg_id_aliases": [
         "TV3.ru@Belarus"
@@ -7732,7 +7697,7 @@
       "tvg_id": "ZvezdaPlus.ru@SD",
       "tvg_name": "Звезда Плюс",
       "tvg_logo": "https://iptvx.one/picons/zvezda.png",
-      "group_title": "Федеральные каналы",
+      "group_title": "Познавательные и наука",
       "variant": "",
       "tvg_id_aliases": [
         "ZvezdaPlus.ru@SD"

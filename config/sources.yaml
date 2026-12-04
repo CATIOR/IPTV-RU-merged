@@ -9,6 +9,9 @@ epg:
 pipeline:
   min_channels: 300
   max_mirrors_per_channel: 3
+  default_check_mode: "probe"
+  probe_timeout_sec: 6
+  probe_workers: 40
   request_timeout_sec: 20
   request_retries: 3
   outputs:
@@ -19,47 +22,42 @@ pipeline:
       - "public/stats.json"
 
 sources:
-  - id: "iptvru_ver48"
-    name: "iptvru/iptv (ru ver48.0)"
-    type: "remote"
-    url: "https://raw.githubusercontent.com/iptvru/iptv/main/ru(ver48.0).m3u"
-    priority: 1
-    tag: "iptvru"
-    enabled: true
-    strict_filter: false
-
-  - id: "smolnp_iptvru"
-    name: "smolnp IPTVru (iptvx.one)"
-    type: "remote"
-    url: "https://raw.githubusercontent.com/smolnp/IPTVru/refs/heads/gh-pages/IPTVru.m3u"
-    priority: 1
-    tag: "smolnp"
-    enabled: true
-    strict_filter: false
-
-  - id: "iptv_org_ru"
-    name: "iptv-org Russia"
-    type: "remote"
-    url: "https://iptv-org.github.io/iptv/countries/ru.m3u"
-    priority: 2
-    tag: "iptv-org"
-    enabled: true
-    strict_filter: false
-
-  - id: "iptv_shared"
-    name: "IPTV_SHARED (фильтрованный)"
-    type: "remote"
-    url: "https://raw.githubusercontent.com/IPTVSHARED/iptv/refs/heads/main/IPTV_SHARED.m3u"
-    priority: 3
-    tag: "iptv-shared"
-    enabled: true
-    strict_filter: true
-
-  - id: "local_overrides"
+  - id: "custom_channels"
     name: "Локальные ручные каналы"
     type: "local"
     path: "config/custom_channels.m3u"
     priority: 0
+    score_bonus: 50
     tag: "local"
+    enabled: true
+    strict_filter: false
+
+  - id: "seed_original"
+    name: "Базовый эталон (включая smolnp/IPTVru)"
+    type: "local"
+    path: "config/seed_original.m3u"
+    priority: 1
+    score_bonus: 20
+    tag: "seed"
+    enabled: true
+    strict_filter: false
+
+  - id: "iptv_org_rus"
+    name: "iptv-org Russian (languages/rus)"
+    type: "remote"
+    url: "https://iptv-org.github.io/iptv/languages/rus.m3u"
+    priority: 2
+    score_bonus: 15
+    tag: "iptv-org"
+    enabled: true
+    strict_filter: false
+
+  - id: "iptvru_v48"
+    name: "iptvru/iptv (ru ver48.0)"
+    type: "remote"
+    url: "https://raw.githubusercontent.com/iptvru/iptv/main/ru(ver48.0).m3u"
+    priority: 3
+    score_bonus: -20
+    tag: "iptvru"
     enabled: true
     strict_filter: false

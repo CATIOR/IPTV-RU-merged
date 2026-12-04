@@ -70,11 +70,11 @@ pip install -r scripts/requirements.txt
 # Запуск модульных тестов
 python3 -m unittest scripts/test_pipeline.py -v
 
-# Безопасная сборка (по умолчанию — без ложного бана из-за RU-геоблока)
-python3 scripts/merge_iptv.py --check-mode safe
-
-# Сборка с активной HTTP-проверкой (для запуска с российского IP)
+# Живая многопоточная проверка потоков (режим по умолчанию — 40 потоков, 512Б + защита RU-CDN)
 python3 scripts/merge_iptv.py --check-mode probe
+
+# Быстрый режим без сетевого прозвона (только синтаксис, истёкшие токены и DNS)
+python3 scripts/merge_iptv.py --check-mode safe
 
 # Валидация итоговых плейлистов
 python3 scripts/validate_playlists.py

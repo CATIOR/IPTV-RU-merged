@@ -30,6 +30,30 @@ mismatched_streams:
     url_substring: "poehali"
     reason: "Поток Поехали! ошибочно привязан к Первый канал International"
 
+  - channel_pattern: "стс love"
+    url_substring: "fashion_tv"
+    reason: "Поток Fashion TV ошибочно привязан к СТС Love"
+
+  - channel_pattern: "театр"
+    url_substring: "sochi_hd"
+    reason: "Поток Sochi HD ошибочно привязан к Театр"
+
+  - channel_pattern: "okko футбол"
+    url_substring: "setanta1"
+    reason: "Поток Setanta1 ошибочно привязан к Okko Футбол"
+
+  - channel_pattern: "kinosat"
+    url_substring: "kineko"
+    reason: "Поток Kineko ошибочно привязан к KinoSat"
+
+  - channel_pattern: "big planet"
+    url_substring: "nat_geo_wild"
+    reason: "Поток Nat Geo Wild ошибочно привязан к Big Planet"
+
+  - channel_pattern: "investigation discovery"
+    url_substring: "hd_life"
+    reason: "Поток HD Life ошибочно привязан к Investigation Discovery"
+
 # Заблокированные подстроки в названии канала (рекламные/служебные заглушки)
 blocked_name_substrings:
   - "t.me/"

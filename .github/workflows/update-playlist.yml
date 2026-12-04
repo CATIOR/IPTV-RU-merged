@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       check_mode:
-        description: 'Режим проверки потоков (safe — без ложного бана RU-геоблока; probe — активная HTTP-проверка)'
+        description: 'Режим проверки потоков (probe — живая сетевая проверка 512Б + защита RU-CDN; safe — только синтаксис/токены/DNS)'
         required: false
-        default: 'safe'
+        default: 'probe'
         type: choice
         options:
-          - safe
           - probe
+          - safe
   push:
     paths:
       - 'scripts/**'
@@ -47,9 +47,9 @@ jobs:
       - name: Run pipeline unit tests
         run: python -m unittest scripts/test_pipeline.py -v
 
-      - name: Build IPTV playlists
+      - name: Build and live-probe IPTV playlists
         run: |
-          CHECK_MODE="${{ github.event.inputs.check_mode || 'safe' }}"
+          CHECK_MODE="${{ github.event.inputs.check_mode || 'probe' }}"
           python scripts/merge_iptv.py --check-mode "$CHECK_MODE"
 
       - name: Validate generated playlists

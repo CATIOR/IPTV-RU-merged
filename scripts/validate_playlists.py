@@ -7,7 +7,9 @@ Checks:
   - Minimum 300 channels in both merged_final_perfect.m3u and merged_jellyfin.m3u
   - Exactly 0 duplicate URLs (scheme-normalized) in each playlist
   - Exactly 0 duplicate tvg-id in merged_jellyfin.m3u and sequential tvg-chno="1..N"
+  - Zero .mpd or /udp/ streams in merged_jellyfin.m3u; zero /iframe/ URLs anywhere
   - All groups belong strictly to the 12 canonical Russian groups in fixed order
+  - Only whitelisted federal channels in 'Федеральные каналы'
   - Zero blacklisted streams/logos/stubs, zero quoted EXTVLCOPT values, zero untranslated English tags
 """
 
@@ -16,6 +18,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -26,6 +29,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from iptv_lib import (
     GROUP_INDEX,
     check_blacklist,
+    is_federal_channel,
     load_yaml_file,
     normalize_url_key,
     parse_m3u,
@@ -58,7 +62,6 @@ def validate_playlist_file(
         if "iptv-org.github.io/epg/guides/ru/epg.xml.gz" in header:
             errors.append(f"{path.name}: Header still contains broken iptv-org EPG URL")
 
-    # Check raw line formatting issues
     for idx, line in enumerate(lines, 1):
         if line.startswith("#EXTVLCOPT:"):
             if '="' in line and line.endswith('"'):
@@ -80,12 +83,19 @@ def validate_playlist_file(
     last_group_idx = -1
     bad_groups: set[str] = set()
     blacklist_hits: list[str] = []
+    non_federal_hits: list[str] = []
 
     for e in entries:
         ukey = normalize_url_key(e.url)
         if ukey in seen_urls:
             dup_urls.append(e.url)
         seen_urls.add(ukey)
+
+        if "/iframe/" in e.url.lower():
+            errors.append(f"{path.name}: /iframe/ HTML player URL leaked: {e.url}")
+
+        if "red bull" in e.tvg_name.lower() and "eurosport" in e.tvg_id.lower():
+            errors.append(f"{path.name}: Red Bull still bound to eurosport tvg-id: {e.tvg_id}")
 
         if e.group_title not in GROUP_INDEX:
             bad_groups.add(e.group_title)
@@ -96,6 +106,9 @@ def validate_playlist_file(
                     f"{path.name}: Group order violation: '{e.group_title}' appeared after higher group index"
                 )
             last_group_idx = g_idx
+
+        if e.group_title == "Федеральные каналы" and not is_federal_channel(e.tvg_name):
+            non_federal_hits.append(e.tvg_name)
 
         reason = check_blacklist(e, blacklist)
         if reason:
@@ -110,19 +123,31 @@ def validate_playlist_file(
             seen_tvg_ids.add(tid)
             if e.geo_blocked:
                 errors.append(f"{path.name}: Geo-blocked stream present in Jellyfin playlist: {e.display_name}")
+            path_low = urllib.parse.urlsplit(e.url.lower()).path
+            if ".mpd" in path_low:
+                errors.append(f"{path.name}: .mpd stream present in Jellyfin playlist: {e.url}")
+            if "/udp/" in e.url.lower():
+                errors.append(f"{path.name}: /udp/ stream present in Jellyfin playlist: {e.url}")
 
     if dup_urls:
         errors.append(f"{path.name}: Found {len(dup_urls)} duplicate URL(s), e.g. {dup_urls[0]}")
     if bad_groups:
         errors.append(f"{path.name}: Non-canonical group-title(s): {sorted(bad_groups)}")
+    if non_federal_hits:
+        errors.append(f"{path.name}: Non-federal channel(s) in 'Федеральные каналы': {sorted(set(non_federal_hits))[:10]}")
     if blacklist_hits:
         errors.append(f"{path.name}: Found {len(blacklist_hits)} blacklisted entry(s), e.g. {blacklist_hits[0]}")
 
     if is_jellyfin:
         if dup_tvg_ids:
             errors.append(f"{path.name}: Found {len(dup_tvg_ids)} duplicate tvg-id(s), e.g. {dup_tvg_ids[0]}")
-        # Validate sequential tvg-chno="1..N"
-        chnos = [int(m.group(1)) for l in lines if l.startswith("#EXTINF:") for m in [re.search(r'tvg-chno="(\d+)"', l)] if m]
+        chnos = [
+            int(m.group(1))
+            for l in lines
+            if l.startswith("#EXTINF:")
+            for m in [re.search(r'tvg-chno="(\d+)"', l)]
+            if m
+        ]
         expected = list(range(1, len(entries) + 1))
         if chnos != expected:
             errors.append(
@@ -151,7 +176,10 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"[PASS] Both playlists validated successfully (UTF-8, >= {args.min_channels} channels, 0 URL/tvg-id dupes).")
+    print(
+        f"[PASS] Both playlists validated successfully "
+        f"(UTF-8, >= {args.min_channels} channels, 0 URL/tvg-id dupes, strict federal whitelist, no .mpd/udp in Jellyfin)."
+    )
     return 0
 
 
