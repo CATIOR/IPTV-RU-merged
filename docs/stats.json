@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-04T00:24:05Z",
-  "updated_at_msk": "2026-12-04 03:24:05 MSK",
+  "updated_at_utc": "2026-12-04T01:00:47Z",
+  "updated_at_msk": "2026-12-04 04:00:47 MSK",
   "check_mode": "probe",
   "epg": {
     "primary": "https://iptvx.one/epg/epg.xml.gz",
@@ -51,7 +51,7 @@
   "pipeline_summary": {
     "total_downloaded": 2503,
     "duplicates_removed": 317,
-    "filtered_out_total": 1427,
+    "filtered_out_total": 1425,
     "filtered_breakdown": {
       "mismatched_stream": 17,
       "invalid_url": 15,
@@ -64,61 +64,60 @@
       "expired_drmreq_jwt": 30,
       "dns_nxdomain": 312,
       "probe_http_403": 439,
-      "probe_timeout": 283,
+      "probe_timeout": 289,
       "probe_http_404": 112,
-      "probe_hls_missing_extm3u": 13,
-      "probe_http_503": 14,
+      "probe_hls_missing_extm3u": 11,
       "probe_http_400": 8,
-      "probe_network_error": 59,
+      "probe_network_error": 58,
+      "probe_http_503": 14,
       "probe_http_410": 1,
       "probe_dns_error": 8,
       "probe_http_401": 41,
-      "probe_http_500": 4,
       "probe_html_response": 1,
-      "probe_http_502": 28,
+      "probe_http_502": 27,
       "probe_http_301": 1,
       "probe_http_504": 1
     },
     "max_mirrors_per_channel": 3,
     "probe_checked": 1772,
     "geo_protected_ru_cdn": 2,
-    "probe_duration_sec": 80.19
+    "probe_duration_sec": 75.44
   },
   "playlists": {
     "main": {
       "filename": "merged_final_perfect.m3u",
-      "total_streams": 741,
-      "unique_channels": 612
+      "total_streams": 744,
+      "unique_channels": 614
     },
     "jellyfin": {
       "filename": "merged_jellyfin.m3u",
-      "total_channels": 590
+      "total_channels": 592
     }
   },
   "groups": [
     {
       "name": "Федеральные каналы",
-      "main_streams": 66,
+      "main_streams": 67,
       "main_channels": 35,
       "jellyfin_channels": 35
     },
     {
       "name": "Новости и информация",
-      "main_streams": 59,
-      "main_channels": 37,
-      "jellyfin_channels": 34
+      "main_streams": 58,
+      "main_channels": 36,
+      "jellyfin_channels": 33
     },
     {
       "name": "Кино и сериалы",
-      "main_streams": 72,
-      "main_channels": 66,
-      "jellyfin_channels": 61
+      "main_streams": 76,
+      "main_channels": 70,
+      "jellyfin_channels": 65
     },
     {
       "name": "Познавательные и наука",
-      "main_streams": 59,
-      "main_channels": 44,
-      "jellyfin_channels": 41
+      "main_streams": 60,
+      "main_channels": 45,
+      "jellyfin_channels": 42
     },
     {
       "name": "Детские и мультфильмы",
@@ -128,9 +127,9 @@
     },
     {
       "name": "Спортивные",
-      "main_streams": 21,
-      "main_channels": 17,
-      "jellyfin_channels": 17
+      "main_streams": 22,
+      "main_channels": 18,
+      "jellyfin_channels": 18
     },
     {
       "name": "Музыкальные",
@@ -146,9 +145,9 @@
     },
     {
       "name": "Региональные каналы",
-      "main_streams": 236,
-      "main_channels": 215,
-      "jellyfin_channels": 206
+      "main_streams": 233,
+      "main_channels": 212,
+      "jellyfin_channels": 203
     },
     {
       "name": "Религиозные",
