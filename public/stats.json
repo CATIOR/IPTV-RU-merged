@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-26T04:57:57Z",
-  "updated_at_msk": "2026-12-26 07:57:57 MSK",
+  "updated_at_utc": "2026-12-26T17:28:26Z",
+  "updated_at_msk": "2026-12-26 20:28:26 MSK",
   "check_mode": "probe",
   "epg": {
     "primary": "https://iptvx.one/epg/epg.xml.gz",
@@ -51,7 +51,7 @@
   "pipeline_summary": {
     "total_downloaded": 2392,
     "duplicates_removed": 216,
-    "filtered_out_total": 1347,
+    "filtered_out_total": 1350,
     "filtered_breakdown": {
       "mismatched_stream": 16,
       "invalid_url": 15,
@@ -62,36 +62,37 @@
       "expired_signed_url": 30,
       "expired_voka_url": 2,
       "expired_drmreq_jwt": 30,
-      "dns_nxdomain": 298,
+      "dns_nxdomain": 294,
       "probe_http_403": 360,
-      "probe_timeout": 301,
-      "probe_http_404": 125,
-      "probe_http_503": 32,
-      "probe_network_error": 69,
+      "probe_timeout": 316,
+      "probe_http_404": 127,
+      "probe_http_503": 34,
+      "probe_network_error": 55,
       "probe_http_400": 7,
-      "probe_hls_missing_extm3u": 17,
+      "probe_hls_missing_extm3u": 20,
+      "probe_http_500": 5,
       "probe_http_410": 1,
-      "probe_dns_error": 8,
+      "probe_dns_error": 9,
       "probe_http_401": 2,
-      "probe_http_500": 4,
       "probe_html_response": 1,
-      "probe_http_502": 20,
+      "probe_http_502": 16,
+      "probe_http_301": 1,
       "probe_http_504": 1
     },
     "max_mirrors_per_channel": 3,
-    "probe_checked": 1777,
-    "geo_protected_ru_cdn": 2,
-    "probe_duration_sec": 72.22
+    "probe_checked": 1781,
+    "geo_protected_ru_cdn": 3,
+    "probe_duration_sec": 85.2
   },
   "playlists": {
     "main": {
       "filename": "merged_final_perfect.m3u",
-      "total_streams": 809,
-      "unique_channels": 669
+      "total_streams": 806,
+      "unique_channels": 667
     },
     "jellyfin": {
       "filename": "merged_jellyfin.m3u",
-      "total_channels": 644
+      "total_channels": 645
     }
   },
   "groups": [
@@ -109,14 +110,14 @@
     },
     {
       "name": "Кино и сериалы",
-      "main_streams": 144,
-      "main_channels": 128,
-      "jellyfin_channels": 124
+      "main_streams": 141,
+      "main_channels": 125,
+      "jellyfin_channels": 122
     },
     {
       "name": "Познавательные и наука",
-      "main_streams": 65,
-      "main_channels": 49,
+      "main_streams": 63,
+      "main_channels": 47,
       "jellyfin_channels": 45
     },
     {
@@ -127,9 +128,9 @@
     },
     {
       "name": "Спортивные",
-      "main_streams": 19,
-      "main_channels": 16,
-      "jellyfin_channels": 15
+      "main_streams": 18,
+      "main_channels": 15,
+      "jellyfin_channels": 14
     },
     {
       "name": "Музыкальные",
@@ -139,15 +140,15 @@
     },
     {
       "name": "Развлекательные и хобби",
-      "main_streams": 64,
+      "main_streams": 63,
       "main_channels": 47,
       "jellyfin_channels": 47
     },
     {
       "name": "Региональные каналы",
-      "main_streams": 233,
-      "main_channels": 211,
-      "jellyfin_channels": 201
+      "main_streams": 234,
+      "main_channels": 212,
+      "jellyfin_channels": 202
     },
     {
       "name": "Религиозные",
@@ -163,9 +164,9 @@
     },
     {
       "name": "Радио и веб-камеры",
-      "main_streams": 51,
-      "main_channels": 48,
-      "jellyfin_channels": 47
+      "main_streams": 54,
+      "main_channels": 51,
+      "jellyfin_channels": 50
     }
   ]
 }
